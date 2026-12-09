@@ -1,25 +1,16 @@
-import { useEffect, useState } from "react";
-
-const getThemeFromLocalStorage = () => {
-  const saved = localStorage.getItem("mytheme");
-  return saved === "dark" ? "dark" : "light";
+type HeaderProps = {
+  theme: string;
+  toggleTheme: () => void;
 };
 
-const Header = () => {
-  const [theme, setTheme] = useState(getThemeFromLocalStorage);
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, []);
-
-  const toggleTheme = () => {
-    const value = theme === "light" ? "dark" : "light";
-    setTheme(value);
-    localStorage.setItem("mytheme", value);
-    document.documentElement.setAttribute("data-theme", value);
-  };
-
-  console.log(theme);
-  return <button onClick={toggleTheme}>header toggle theme</button>;
+const Header = ({ theme, toggleTheme }: HeaderProps) => {
+  return (
+    <>
+      <h2>Header</h2>
+      <button onClick={toggleTheme}>
+        header {theme === "dark" ? "dark" : "light"}
+      </button>
+    </>
+  );
 };
 export default Header;

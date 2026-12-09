@@ -48,14 +48,33 @@ RootState - RootState line ka matlab hai — store ke state ka type. TypeScript 
 AppDispatch — yeh dispatch function ka type hai. Matlab kaunsa action dispatch kar sakte ho, uski jankari TypeScript ko mil jaati hai.
 */
 
+import { useEffect, useState } from "react";
 import Footer from "./Footer";
 import Header from "./Header";
 
+const getThemeFromLocalStorage = () => {
+  const saved = localStorage.getItem("mytheme");
+  return saved === "dark" ? "dark" : "light";
+};
+
 const App = () => {
+  const [theme, setTheme] = useState(getThemeFromLocalStorage);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]); //dark
+
+  const toggleTheme = () => {
+    const value = theme === "light" ? "dark" : "light";
+    setTheme(value);
+    localStorage.setItem("mytheme", value);
+    document.documentElement.setAttribute("data-theme", value);
+  };
+
   return (
     <>
-      <Header />
-      <Footer />
+      <Header theme={theme} toggleTheme={toggleTheme} />
+      <Footer theme={theme} toggleTheme={toggleTheme} />
     </>
   );
 };
