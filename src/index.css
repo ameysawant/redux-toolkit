@@ -1,0 +1,16 @@
+:root {
+  --bg: #fff;
+  --text: #000;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111;
+  --text: #ddd;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+}

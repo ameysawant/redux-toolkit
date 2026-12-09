@@ -11,8 +11,24 @@ Redux Toolkit ek library hai jo Redux ko easy banati hai. Pehle Redux use karna 
 - rejectWithValue
 - built in immer (write mutable code)
 
+// Redux ka rule hai: state ko directly change nahi karna. Har baar nayi copy banani hai.
+
+// Purana Redux (Bina Immer) — Mushkil Tarika
+// State ko directly change nahi kar sakte
+state.mode = "dark";  // GALAT — Redux nahi chalega
+
+// Nayi copy banani padegi — har baar
+return {
+  ...state,
+  mode: "dark",
+};
+
+// Immer ke saath
+// Yeh "mutable code" hai — aap state ko mutate kar rahe ho (badal rahe ho). Lekin Immer andar se nayi copy bana deta hai, toh Redux ko lagta hai ki state immutable hai. Dono ka best.
+state.mode = "dark";
+state.todos[0].text = "new text";
+
 REACT-REDUX CONNECTION -
-- provider
 - useDispatch
 - useSelector
 - state
@@ -32,7 +48,27 @@ RootState - RootState line ka matlab hai — store ke state ka type. TypeScript 
 AppDispatch — yeh dispatch function ka type hai. Matlab kaunsa action dispatch kar sakte ho, uski jankari TypeScript ko mil jaati hai.
 */
 
+import { useEffect, useState } from "react";
+
+const getThemeFromLocalStorage = () => {
+  const saved = localStorage.getItem("mytheme");
+  return saved === "dark" ? "dark" : "light";
+};
+
 const App = () => {
-  return <div>App</div>;
+  const [theme, setTheme] = useState(getThemeFromLocalStorage);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const value = theme === "light" ? "dark" : "light";
+    setTheme(value);
+    localStorage.setItem("mytheme", value);
+    document.documentElement.setAttribute("data-theme", value);
+  };
+  console.log(theme);
+  return <button onClick={toggleTheme}>toggle theme</button>;
 };
 export default App;
