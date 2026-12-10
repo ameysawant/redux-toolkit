@@ -11,11 +11,10 @@ Redux Toolkit ek library hai jo Redux ko easy banati hai. Pehle Redux use karna 
 - rejectWithValue
 - built in immer (write mutable code)
 
-// Redux ka rule hai: state ko directly change nahi karna. Har baar nayi copy banani hai.
 
-// Purana Redux (Bina Immer) — Mushkil Tarika
-// State ko directly change nahi kar sakte
-state.mode = "dark";  // GALAT — Redux nahi chalega
+
+// Purana Redux (Bina Immer)
+state.mode = "dark";
 
 // Nayi copy banani padegi — har baar
 return {
@@ -23,8 +22,7 @@ return {
   mode: "dark",
 };
 
-// Immer ke saath
-// Yeh "mutable code" hai — aap state ko mutate kar rahe ho (badal rahe ho). Lekin Immer andar se nayi copy bana deta hai, toh Redux ko lagta hai ki state immutable hai. Dono ka best.
+// Immer ke saath direct state ko mutate kar sakte hai
 state.mode = "dark";
 state.todos[0].text = "new text";
 
