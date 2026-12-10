@@ -1,7 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
+import themeSlice from "./ThemeSlice";
 
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    theme: themeSlice,
+  },
 });
 
 // Infer the `RootState`, `AppDispatch`, and `AppStore` types from the store itself

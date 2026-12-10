@@ -61,29 +61,29 @@ import { useEffect, useState } from "react";
 import Footer from "./Footer";
 import Header from "./Header";
 
-const getThemeFromLocalStorage = () => {
-  const saved = localStorage.getItem("mytheme");
-  return saved === "dark" ? "dark" : "light";
-};
+// const getThemeFromLocalStorage = () => {
+//   const saved = localStorage.getItem("mytheme");
+//   return saved === "dark" ? "dark" : "light";
+// };
 
 const App = () => {
-  const [theme, setTheme] = useState(getThemeFromLocalStorage);
+  // const [theme, setTheme] = useState(getThemeFromLocalStorage);
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]); //dark
+  // useEffect(() => {
+  //   document.documentElement.setAttribute("data-theme", theme);
+  // }, [theme]); //dark
 
-  const toggleTheme = () => {
-    const value = theme === "light" ? "dark" : "light";
-    setTheme(value);
-    localStorage.setItem("mytheme", value);
-    document.documentElement.setAttribute("data-theme", value);
-  };
+  // const toggleTheme = () => {
+  //   const value = theme === "light" ? "dark" : "light";
+  //   setTheme(value);
+  //   localStorage.setItem("mytheme", value);
+  //   document.documentElement.setAttribute("data-theme", value);
+  // };
 
   return (
     <>
-      <Header theme={theme} toggleTheme={toggleTheme} />
-      <Footer theme={theme} toggleTheme={toggleTheme} />
+      <Header />
+      <Footer />
     </>
   );
 };
