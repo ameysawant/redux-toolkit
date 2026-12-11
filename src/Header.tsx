@@ -1,14 +1,15 @@
 import { useAppDispatch, useAppSelector } from "./store/hooks";
-import { toggleTheme } from "./store/ThemeSlice";
+import { toggleTheme } from "./store/themeSlice";
 
 const Header = () => {
   const dispatch = useAppDispatch();
-  const theme = useAppSelector((state) => state.theme.mode);
+  const mode = useAppSelector((state) => state.theme123.theme);
+  console.log(mode);
   return (
     <>
       <h2>Header</h2>
       <button onClick={() => dispatch(toggleTheme())}>
-        header {theme === "dark" ? "dark" : "light"}
+        header {mode === "dark" ? "dark" : "light"}
       </button>
     </>
   );

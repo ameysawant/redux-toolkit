@@ -1,9 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { RootState } from "../store/store";
+// import type { RootState } from "../../app/store";
 
 export interface ThemeState {
-  mode: string;
+  theme: string;
 }
 
 const getThemeFromLocalStorage = () => {
@@ -12,25 +12,28 @@ const getThemeFromLocalStorage = () => {
 };
 
 const initialState: ThemeState = {
-  mode: getThemeFromLocalStorage(),
+  theme: getThemeFromLocalStorage(),
 };
 
-document.documentElement.setAttribute("data-theme", initialState.mode);
+document.documentElement.setAttribute("data-theme", initialState.theme);
 
 export const themeSlice = createSlice({
-  name: "theme",
+  name: "theme12",
   initialState,
   reducers: {
     toggleTheme: (state) => {
-      state.mode = state.mode === "light" ? "dark" : "light";
-      localStorage.setItem("mytheme", state.mode);
-      document.documentElement.setAttribute("data-theme", state.mode);
+      //   console.log(state.theme);
+      //   console.log(action);
+      state.theme = state.theme === "light" ? "dark" : "light";
+      localStorage.setItem("mytheme", state.theme);
+      document.documentElement.setAttribute("data-theme", state.theme);
     },
   },
 });
 
 export const { toggleTheme } = themeSlice.actions;
 
-//export const selectCount = (state: RootState) => state.counter.value;
+// Other code such as selectors can use the imported `RootState` type
+// export const selectCount = (state: RootState) => state.theme.value;
 
 export default themeSlice.reducer;

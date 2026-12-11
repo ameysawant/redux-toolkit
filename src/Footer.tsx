@@ -1,14 +1,14 @@
-type FooterProps = {
-  theme: string;
-  toggleTheme: () => void;
-};
+import { useAppDispatch, useAppSelector } from "./store/hooks";
+import { toggleTheme } from "./store/themeSlice";
 
-const Footer = ({ theme, toggleTheme }: FooterProps) => {
+const Footer = () => {
+  const dispatch = useAppDispatch();
+  const mode = useAppSelector((state) => state.theme123.theme);
   return (
     <>
       <h2>Footer</h2>
-      <button onClick={toggleTheme}>
-        footer {theme === "dark" ? "dark" : "light"}
+      <button onClick={() => dispatch(toggleTheme())}>
+        footer {mode === "dark" ? "dark" : "light"}
       </button>
     </>
   );
