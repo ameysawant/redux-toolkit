@@ -29,11 +29,30 @@ const initialState: ProductState = {
   error: null,
 };
 
-export const fetchProducts = createAsyncThunk("products/fetch", async () => {
-  const res = await fetch("https://dummyjson.com/products?limit=20");
-  if (!res.ok) throw new Error("Failed to fetch products");
-  const data: { products: Product[] } = await res.json();
-  return data.products;
+// export const fetchProducts = createAsyncThunk("products/fetch", async () => {
+//   const res = await fetch("https://dummyjson.com/products?limit=20");
+//   if (!res.ok) throw new Error("Failed to fetch products");
+//   const data: { products: Product[] } = await res.json();
+//   return data.products;
+// });
+
+export const fetchProducts = createAsyncThunk<
+  Product[],
+  void,
+  { rejectValue: string }
+>("products/fetch", async (_, thunkAPI) => {
+  try {
+    const res = await fetch("https://dummyjson.com/products?limit=20");
+
+    if (!res.ok) {
+      return thunkAPI.rejectWithValue(`Server error: ${res.status}`);
+    }
+
+    const data: { products: Product[] } = await res.json();
+    return data.products;
+  } catch {
+    return thunkAPI.rejectWithValue("Network error: Failed to fetch products");
+  }
 });
 
 const productSlice = createSlice({
