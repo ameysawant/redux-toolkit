@@ -59,12 +59,14 @@ export const useAppSelector = useSelector.withTypes<RootState>()
 
 import Footer from "./Footer";
 import Header from "./Header";
+import Products from "./store/Products";
 
 const App = () => {
   return (
     <>
       <Header />
       <Footer />
+      <Products />
     </>
   );
 };
