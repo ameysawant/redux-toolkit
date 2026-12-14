@@ -1,4 +1,8 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSelector,
+  createSlice,
+} from "@reduxjs/toolkit";
 import type { RootState } from "./store";
 
 export type Product = {
@@ -69,9 +73,15 @@ export default productSlice.reducer;
 export const allProducts = (state: RootState) => {
   return state.products.items;
 };
-export const categories = (state: RootState) => {
-  return [...new Set(state.products.items.map((i) => i.category))];
-};
+// export const categories = (state: RootState) => {
+//   return [...new Set(state.products.items.map((i) => i.category))];
+// };
+
+const selectItems = (state: RootState) => state.products.items;
+export const categories = createSelector([selectItems], (items) => {
+  return [...new Set(items.map((i) => i.category))];
+});
+
 export const filteredProducts = (state: RootState) => {
   return state.products.filteredItems;
 };
