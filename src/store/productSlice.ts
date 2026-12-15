@@ -36,16 +36,18 @@ export const fetchProducts = createAsyncThunk(
     // console.log(thunkAPI);
     try {
       const res = await fetch("https://dummyjson.com/products?limit=20");
-
+      console.log(res);
       if (!res.ok) {
+        const errorData = await res.json();
+        console.log(errorData);
         // return thunkAPI.rejectWithValue(`Server error: ${res.status}`);
-        throw new Error(`Server error: ${res.status}`);
+        throw new Error(errorData.message || `Server error: ${res.status}`);
       }
 
       const data: { products: Product[] } = await res.json();
       return data.products;
     } catch (error) {
-      console.log(error);
+      console.log("my error - ", error);
       return thunkAPI.rejectWithValue(
         error instanceof Error ? error.message : "Network error",
       );
@@ -93,8 +95,10 @@ const productSlice = createSlice({
         state.filteredItems = action.payload;
       })
       .addCase(fetchProducts.rejected, (state, action) => {
+        console.log(action);
         state.status = "failed";
-        state.error = action.error.message ?? "Unknown error";
+        state.error =
+          (action.payload as string) ?? action.error.message ?? "Unknown error";
       });
   },
 });
@@ -149,4 +153,7 @@ export const filteredProducts = (state: RootState) => {
 };
 export const status = (state: RootState) => {
   return state.products.status;
+};
+export const errors = (state: RootState) => {
+  return state.products.error;
 };
