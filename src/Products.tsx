@@ -4,44 +4,53 @@ import { useAppDispatch, useAppSelector } from "./store/hooks";
 import {
   fetchMyProducts,
   myError,
-  myItems,
+  myFilteredItems,
   myStatus,
 } from "./store/productSlice";
 
 const Products = () => {
   const dispatch = useAppDispatch();
-
-  //   const allProducts = useAppSelector((state) => state.productReducer.items);
-  //   const error = useAppSelector((state) => state.productReducer.error);
-  //   const status = useAppSelector((state) => state.productReducer.status);
   const status = useAppSelector(myStatus);
-  const allProducts = useAppSelector(myItems);
-  const error = useAppSelector(myError);
 
-  console.log(allProducts);
-  console.log(error);
-  console.log(status);
+  const error = useAppSelector(myError);
+  const filteredProducts = useAppSelector(myFilteredItems);
 
   useEffect(() => {
     dispatch(fetchMyProducts());
   }, [dispatch]);
 
+  if (status === "pending") {
+    return <h2>loading.....</h2>;
+  }
+
+  if (error) {
+    return <h2>{error}</h2>;
+  }
+
   return (
     <>
       <h2>Products</h2>
-      <h4>products found - 0</h4>
+      <h2>products found - {filteredProducts && filteredProducts.length}</h2>
 
       <Filter />
 
       <div className="d-flex">
-        <div>
-          <img src="" alt="" />
-          <p>title</p>
-          <p>desc</p>
-          <p>category</p>
-          <p>price</p>
-          <p>rating</p>
-        </div>
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((item) => {
+            return (
+              <div key={item.id}>
+                <img src={item.images[0]} alt={item.title} width={150} />
+                <p>{item.title}</p>
+                <p>{item.description}</p>
+                <p>{item.category}</p>
+                <p>{item.price}</p>
+                <p>{item.rating}</p>
+              </div>
+            );
+          })
+        ) : (
+          <h2>products not found</h2>
+        )}
       </div>
     </>
   );
