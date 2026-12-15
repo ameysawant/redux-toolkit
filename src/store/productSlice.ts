@@ -29,36 +29,48 @@ const initialState: ProductState = {
   error: null,
 };
 
-// export const fetchProducts = createAsyncThunk("products/fetch", async () => {
-//   const res = await fetch("https://dummyjson.com/products?limit=20");
-//   if (!res.ok) throw new Error("Failed to fetch products");
-//   const data: { products: Product[] } = await res.json();
-//   return data.products;
-// });
+export const fetchProducts = createAsyncThunk(
+  "products/get",
+  async (_, thunkAPI) => {
+    // console.log(_);
+    // console.log(thunkAPI);
+    try {
+      const res = await fetch("https://dummyjson.com/products?limit=20");
 
-export const fetchProducts = createAsyncThunk<
-  Product[],
-  void,
-  { rejectValue: string }
->("products/fetch", async (_, thunkAPI) => {
-  try {
-    const res = await fetch("https://dummyjson.com/products?limit=20");
+      if (!res.ok) {
+        // return thunkAPI.rejectWithValue(`Server error: ${res.status}`);
+        throw new Error(`Server error: ${res.status}`);
+      }
 
-    if (!res.ok) {
-      return thunkAPI.rejectWithValue(`Server error: ${res.status}`);
+      const data: { products: Product[] } = await res.json();
+      return data.products;
+    } catch (error) {
+      console.log(error);
+      return thunkAPI.rejectWithValue(
+        error instanceof Error ? error.message : "Network error",
+      );
     }
-
-    const data: { products: Product[] } = await res.json();
-    return data.products;
-  } catch {
-    return thunkAPI.rejectWithValue("Network error: Failed to fetch products");
-  }
-});
+  },
+);
 
 const productSlice = createSlice({
   name: "products",
   initialState,
   reducers: {
+    // fetchProductsStart: (state) => {
+    //   state.status = "pending";
+    //   state.error = null;
+    // },
+    // fetchProductsSuccess: (state, action: PayloadAction<Product[]>) => {
+    //   state.status = "fulfilled";
+    //   state.items = action.payload;
+    //   state.filteredItems = action.payload;
+    // },
+    // fetchProductsFailure: (state, action: PayloadAction<string>) => {
+    //   state.status = "failed";
+    //   state.error = action.payload;
+    // },
+
     filterCategories: (state, action) => {
       const { item } = action.payload;
       if (item) {
@@ -75,6 +87,7 @@ const productSlice = createSlice({
         state.status = "pending";
       })
       .addCase(fetchProducts.fulfilled, (state, action) => {
+        console.log(action);
         state.status = "fulfilled";
         state.items = action.payload;
         state.filteredItems = action.payload;
@@ -86,7 +99,37 @@ const productSlice = createSlice({
   },
 });
 
+// export const fetchProducts = () => {
+//   return async (dispatch: AppDispatch) => {
+//     dispatch(fetchProductsStart());
+
+//     try {
+//       const res = await fetch("https://dummyjson.com/products?limit=20");
+
+//       if (!res.ok) {
+//         throw new Error(`Server error: ${res.status}`);
+//       }
+
+//       const data: { products: Product[] } = await res.json();
+//       dispatch(fetchProductsSuccess(data.products));
+//     } catch (error) {
+//       console.log("check my error ", error);
+//       const message = error instanceof Error ? error.message : "Network error";
+//       dispatch(fetchProductsFailure(message));
+//     }
+//   };
+// };
+
 export const { filterCategories, clearFilter } = productSlice.actions;
+
+// export const {
+//   fetchProductsStart,
+//   fetchProductsSuccess,
+//   fetchProductsFailure,
+//   filterCategories,
+//   clearFilter,
+// } = productSlice.actions;
+
 export default productSlice.reducer;
 
 export const allProducts = (state: RootState) => {
