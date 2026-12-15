@@ -10,7 +10,11 @@ Pehle Redux use karna bahut mushkil tha — bahut saara boilerplate likhna padta
 - configureStore
 - createSlice
 - createAsyncThunk
+createAsyncThunk is a Redux Toolkit function that automates dispatching lifecycle actions (pending, fulfilled, rejected) for asynchronous logic like API calls, 
+
 - rejectWithValue
+while rejectWithValue is a utility inside it that lets you return a custom, structured error payload when that async operation fails.
+
 - built in immer (write mutable code)
 
 // Purana Redux (Bina Immer)
@@ -57,15 +61,15 @@ export const useAppDispatch = useDispatch.withTypes<AppDispatch>()
 export const useAppSelector = useSelector.withTypes<RootState>()
 */
 
-import Footer from "./Footer";
-import Header from "./Header";
-import Products from "./store/Products";
+// import Footer from "./Footer";
+// import Header from "./Header";
+import Products from "./Products";
 
 const App = () => {
   return (
     <>
-      <Header />
-      <Footer />
+      {/* <Header />
+      <Footer /> */}
       <Products />
     </>
   );

@@ -3,7 +3,7 @@ import { toggleTheme } from "./store/themeSlice";
 
 const Footer = () => {
   const dispatch = useAppDispatch();
-  const mode = useAppSelector((state) => state.theme123.theme);
+  const mode = useAppSelector((state) => state.themeReducer.theme);
   return (
     <>
       <h2>Footer</h2>

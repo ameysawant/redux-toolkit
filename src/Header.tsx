@@ -3,7 +3,7 @@ import { toggleTheme } from "./store/themeSlice";
 
 const Header = () => {
   const dispatch = useAppDispatch();
-  const mode = useAppSelector((state) => state.theme123.theme);
+  const mode = useAppSelector((state) => state.themeReducer.theme);
   console.log(mode);
   return (
     <>

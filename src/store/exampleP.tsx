@@ -5,7 +5,7 @@ import {
   status,
   filteredProducts,
   errors,
-} from "./productSlice";
+} from "./exampleSlice";
 
 import Filter from "./Filter";
 

@@ -14,17 +14,3 @@ body {
   background-color: var(--bg);
   color: var(--text);
 }
-
-button {
-  padding: 1rem;
-  display: inline-block;
-  cursor: pointer;
-}
-.d-flex {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-.d-flex div {
-  flex: 0 0 16.66%;
-}

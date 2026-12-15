@@ -4,8 +4,8 @@ import productSlice from "./productSlice";
 
 export const store = configureStore({
   reducer: {
-    theme123: themeSlice,
-    products: productSlice,
+    themeReducer: themeSlice,
+    productReducer: productSlice,
   },
 });
 

@@ -1,159 +1,77 @@
-import {
-  createAsyncThunk,
-  createSelector,
-  createSlice,
-} from "@reduxjs/toolkit";
-import type { RootState } from "./store";
+import { createSlice } from "@reduxjs/toolkit";
+import type { AppDispatch, RootState } from "./store";
 
-export type Product = {
+type Product = {
   id: number;
   title: string;
   description: string;
   category: string;
   price: number;
   rating: number;
-  images: string[];
+  images: string;
 };
 
 type ProductState = {
   items: Product[];
-  filteredItems: Product[];
-  status: "idle" | "pending" | "fulfilled" | "failed";
-  error: string | null;
+  status: "idle" | "pending" | "fulfilled" | "rejected";
+  error: null | string;
 };
 
 const initialState: ProductState = {
   items: [],
-  filteredItems: [],
   status: "idle",
   error: null,
 };
 
-export const fetchProducts = createAsyncThunk(
-  "products/get",
-  async (_, thunkAPI) => {
-    // console.log(_);
-    // console.log(thunkAPI);
-    try {
-      const res = await fetch("https://dummyjson.com/products?limit=20");
-      console.log(res);
-      if (!res.ok) {
-        const errorData = await res.json();
-        console.log(errorData);
-        // return thunkAPI.rejectWithValue(`Server error: ${res.status}`);
-        throw new Error(errorData.message || `Server error: ${res.status}`);
-      }
-
-      const data: { products: Product[] } = await res.json();
-      return data.products;
-    } catch (error) {
-      console.log("my error - ", error);
-      return thunkAPI.rejectWithValue(
-        error instanceof Error ? error.message : "Network error",
-      );
-    }
-  },
-);
-
-const productSlice = createSlice({
+export const productSlice = createSlice({
   name: "products",
   initialState,
   reducers: {
-    // fetchProductsStart: (state) => {
-    //   state.status = "pending";
-    //   state.error = null;
-    // },
-    // fetchProductsSuccess: (state, action: PayloadAction<Product[]>) => {
-    //   state.status = "fulfilled";
-    //   state.items = action.payload;
-    //   state.filteredItems = action.payload;
-    // },
-    // fetchProductsFailure: (state, action: PayloadAction<string>) => {
-    //   state.status = "failed";
-    //   state.error = action.payload;
-    // },
-
-    filterCategories: (state, action) => {
-      const { item } = action.payload;
-      if (item) {
-        state.filteredItems = state.items.filter((c) => c.category === item);
-      }
+    fetchMyProductsPending: (state) => {
+      state.status = "pending";
+      state.error = null;
     },
-    clearFilter: (state) => {
-      state.filteredItems = state.items;
+    fetchMyProductsFullfilled: (state, action) => {
+      console.log(action);
+      state.status = "fulfilled";
+      state.items = action.payload;
     },
-  },
-  extraReducers: (builder) => {
-    builder
-      .addCase(fetchProducts.pending, (state) => {
-        state.status = "pending";
-      })
-      .addCase(fetchProducts.fulfilled, (state, action) => {
-        console.log(action);
-        state.status = "fulfilled";
-        state.items = action.payload;
-        state.filteredItems = action.payload;
-      })
-      .addCase(fetchProducts.rejected, (state, action) => {
-        console.log(action);
-        state.status = "failed";
-        state.error =
-          (action.payload as string) ?? action.error.message ?? "Unknown error";
-      });
+    fetchMyProductsRejected: (state, action) => {
+      console.log(action);
+      state.status = "rejected";
+      state.error = action.payload;
+    },
   },
 });
 
-// export const fetchProducts = () => {
-//   return async (dispatch: AppDispatch) => {
-//     dispatch(fetchProductsStart());
+export const fetchMyProducts = () => {
+  return async (dispatch: AppDispatch) => {
+    dispatch(fetchMyProductsPending());
+    try {
+      const response = await fetch("https://dummyjson.com/products?limit=20");
 
-//     try {
-//       const res = await fetch("https://dummyjson.com/products?limit=20");
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || `My Api Error ${response.status}`);
+      }
 
-//       if (!res.ok) {
-//         throw new Error(`Server error: ${res.status}`);
-//       }
+      const data = await response.json();
+      dispatch(fetchMyProductsFullfilled(data.products));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Network Error";
+      dispatch(fetchMyProductsRejected(message));
+    }
+  };
+};
 
-//       const data: { products: Product[] } = await res.json();
-//       dispatch(fetchProductsSuccess(data.products));
-//     } catch (error) {
-//       console.log("check my error ", error);
-//       const message = error instanceof Error ? error.message : "Network error";
-//       dispatch(fetchProductsFailure(message));
-//     }
-//   };
-// };
-
-export const { filterCategories, clearFilter } = productSlice.actions;
-
-// export const {
-//   fetchProductsStart,
-//   fetchProductsSuccess,
-//   fetchProductsFailure,
-//   filterCategories,
-//   clearFilter,
-// } = productSlice.actions;
+export const {
+  fetchMyProductsPending,
+  fetchMyProductsFullfilled,
+  fetchMyProductsRejected,
+} = productSlice.actions;
 
 export default productSlice.reducer;
 
-export const allProducts = (state: RootState) => {
-  return state.products.items;
-};
-// export const categories = (state: RootState) => {
-//   return [...new Set(state.products.items.map((i) => i.category))];
-// };
-
-const selectItems = (state: RootState) => state.products.items;
-export const categories = createSelector([selectItems], (items) => {
-  return [...new Set(items.map((i) => i.category))];
-});
-
-export const filteredProducts = (state: RootState) => {
-  return state.products.filteredItems;
-};
-export const status = (state: RootState) => {
-  return state.products.status;
-};
-export const errors = (state: RootState) => {
-  return state.products.error;
-};
+export const myStatus = (state: RootState) => state.productReducer.status;
+export const myItems = (state: RootState) => state.productReducer.items;
+export const myError = (state: RootState) => state.productReducer.error;

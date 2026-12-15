@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { useAppDispatch, useAppSelector } from "./hooks";
-import { clearFilter, filterCategories, categories } from "./productSlice";
+import { clearFilter, filterCategories, categories } from "./exampleSlice";
 
 const Filter = () => {
   const dispatch = useAppDispatch();
